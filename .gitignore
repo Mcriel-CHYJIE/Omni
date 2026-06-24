@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+
+# 训练输出
+output/
+output_audio/
+
+# 数据集
+dataset/
+dataset/*.parquet
+
+# 模型权重（太大，不提交）
+models/weights/
+models/*.safetensors
+models/*.pt
+models/*.bin
+models/SenseVoiceSmall/
+models/siglip2-base-p32-256-ve/
+models/mimi/
+models/campplus/
+models/speaker/
+models/vad/
+models/minimind-3o/
+models/*.json
+models/*.py
+
+# 框架缓存
+minimind_o/engine/**/__pycache__/
+minimind_o/main/**/__pycache__/
