@@ -27,29 +27,54 @@ python run.py
 │   ├── main/           ← GUI
 │   ├── engine/         ← 引擎（训练/推理）
 │   └── docs/
-├── models/             ← 模型
+├── models/             ← 模型（需下载）
 │   ├── SenseVoiceSmall/  ← 语音编码器
 │   ├── siglip2-base-.../ ← 视觉编码器
 │   ├── mimi/             ← 音频编解码器
 │   ├── campplus/         ← 说话人编码器
+│   ├── speaker/          ← 音色数据
 │   ├── weights/          ← 训练好的权重
 │   └── minimind-3o/      ← Transformers 格式模型
-├── dataset/            ← 训练数据
+├── dataset/            ← 训练数据（需下载）
 ├── output/             ← 输出
 └── data/
 ```
 
-## 训练
+## 下载模型
 
-1. 切到 **Training** 页
-2. 确保 Dataset 路径指向 `dataset/`
-3. 配置超参数（LR、Batch Size、Epochs、Seq Len）
-4. 勾选训练阶段（T2A → A2A Projector → A2A Full）
-5. 点击 **Start**
+模型文件太大，未包含在仓库中。请从原作者仓库下载后放入对应目录：
 
-训练分三阶段，mini 数据集约 1.5 小时跑完。
+### 编码器模型
 
-### 数据集说明
+```bash
+# 从 HuggingFace 下载（推荐）
+# SenseVoice 语音编码器
+git lfs clone https://huggingface.co/FunAudioLLM/SenseVoiceSmall models/SenseVoiceSmall
+
+# SigLIP2 视觉编码器
+git lfs clone https://huggingface.co/google/siglip2-base-patch16-256 models/siglip2-base-p32-256-ve
+
+# Mimi 音频编解码器
+git lfs clone https://huggingface.co/kyutai/mimi models/mimi
+
+# 说话人编码器
+# 从 https://github.com/jingyaogong/minimind-o 下载 model/campplus/
+```
+
+### 预训练权重
+
+从 [jingyaogong/minimind-o/releases](https://github.com/jingyaogong/minimind-o/releases) 下载：
+
+| 文件 | 下载后放入 |
+|------|-----------|
+| `llm_768.pth` | `models/weights/` |
+| `sft_omni_768.pth` | `models/weights/` |
+
+### 训练数据
+
+从 [jingyaogong/minimind-o/releases](https://github.com/jingyaogong/minimind-o/releases) 下载 parquet 文件放入 `dataset/`。
+
+> 快速体验用 mini 版本（~1.5h 跑完），完整版 5GB+ 每文件。
 
 | 文件 | 大小 | 说明 |
 |------|------|------|
