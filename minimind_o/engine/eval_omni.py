@@ -1,8 +1,16 @@
 import argparse
 import os
 import random
+import sys
 import time
 import warnings
+
+# 将项目根目录加入 sys.path，使 from models / dataset / trainer 等导入正常工作
+_script_dir = os.path.dirname(os.path.abspath(__file__))
+_project_root = os.path.abspath(os.path.join(_script_dir, '..', '..'))
+if _project_root not in sys.path:
+    sys.path.insert(0, _project_root)
+
 import torch
 import soundfile as sf
 from PIL import Image

@@ -243,7 +243,8 @@ class InferTab(QWidget):
         cmd = [
             sys.executable, '-u',
             str(PROJECT_ROOT / 'minimind_o' / 'engine' / 'eval_omni.py'),
-            '--load_from', 'model',
+            '--load_from', str(PROJECT_ROOT / 'models'),
+            '--save_dir', 'output',
             '--weight', weight,
             '--mode', mode,
             '--max_new_tokens', str(self.maxTokens.value()),
@@ -253,11 +254,13 @@ class InferTab(QWidget):
             '--num_hidden_layers', '8',
             '--interactive', '1',
             '--decode_audio', '1' if self.audioSwitch.isChecked() else '0',
+            '--output_dir', str(PROJECT_ROOT / 'output' / 'audio'),
         ]
 
         env = os.environ.copy()
         env['USE_TF'] = '0'
         env['HF_HUB_OFFLINE'] = '1'
+        env['PYTHONIOENCODING'] = 'utf-8'
 
         audio_status = 'on' if self.audioSwitch.isChecked() else 'off'
         self._add_bubble('system', f'Loading model {raw_weight} (mode={self.modeCombo.currentText()}, audio={audio_status})...')
